@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SHA-256 | Peteichuk</title>
+<link rel="icon" href="logotype/logotype.png">
+<style>
+*{box-sizing:border-box}html{height:100%}body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;font:14px Arial,Helvetica,sans-serif;color:#20252d;background:#f4f6f8}header{background:#fff;border-bottom:1px solid #dce2e9}.head{max-width:1240px;margin:auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}.logo{height:36px;width:auto;max-width:140px;object-fit:contain;display:block}a{color:inherit}.back{color:#123b70;text-decoration:none;border:1px solid #123b70;padding:10px 15px;font-size:13px}.back:hover,button:hover{background:#0b2b55;color:#fff}main{position:relative;isolation:isolate;overflow:hidden;flex:1;display:flex;align-items:center;justify-content:center;padding:36px 20px;background:#e8edf2}#hashfield{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}.panel{width:100%;max-width:1000px;background:#fff;border:1px solid #dce2e9;padding:26px}h1{font:normal 22px Georgia,serif;color:#123b70;margin:0 0 8px}p{line-height:1.5;margin:0 0 16px}.intro{color:#505b68;font-size:13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field{min-width:0;border:1px solid #dce2e9;padding:16px;background:#f9fafc}label{display:block;color:#123b70;font-size:14px;font-weight:bold;margin-bottom:8px}textarea{display:block;width:100%;min-height:94px;resize:vertical;border:1px solid #bcc8d5;background:#fff;padding:11px;font:14px/1.5 Arial,sans-serif;color:#20252d}textarea:focus{outline:2px solid #123b70;outline-offset:1px}textarea[readonly]{background:#eef2f6}#result,#candidate,#reference{font-family:Consolas,monospace;overflow-wrap:anywhere;word-break:break-all}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}button{font:13px Arial,sans-serif;background:#123b70;color:#fff;border:1px solid #123b70;padding:10px 15px;cursor:pointer}button.secondary{background:#fff;color:#123b70}button.secondary:hover{background:#0b2b55;color:#fff}.hint{font-size:12px;color:#596675;margin:7px 0 0}.status{margin-top:16px;padding:12px;border-left:3px solid #123b70;background:#eef2f6;line-height:1.4}.error{border-color:#a32626;color:#8b2020}.success{border-color:#247344;color:#205e39}footer{background:#123b70;color:#fff;text-align:center;padding:18px;font-size:12px}@media(max-width:650px){.grid{grid-template-columns:1fr}.panel{padding:16px}.head{padding:10px 14px}main{padding:18px 12px;background-attachment:scroll}.logo{height:32px}}
+</style>
+</head>
+<body>
+<header><div class="head"><a href="index.html" aria-label="На головну"><img class="logo" src="logotype/peteichuk.png" alt="Peteichuk"></a><a class="back" href="index.html">Повернутися на головну</a></div></header>
+<main><canvas id="hashfield" aria-hidden="true"></canvas><section class="panel">
+<h1>Створення та перевірка SHA-256</h1>
+<p class="intro">Створіть SHA-256 або перевірте хеш за початковим паролем.</p>
+<div class="grid">
+<div class="field"><label for="source">1. Вихідне значення</label><textarea id="source" placeholder="Число, текст або символи"></textarea><p class="hint" id="count">0 байтів UTF-8</p><div class="actions"><button id="generate">Створити SHA-256</button><button class="secondary" id="clearSource">Очистити</button></div></div>
+<div class="field"><label for="result">2. Отриманий SHA-256</label><textarea id="result" readonly placeholder="Тут з’явиться хеш"></textarea><p class="hint">64 шістнадцяткові символи</p><div class="actions"><button id="copy">Копіювати</button><button class="secondary" id="transfer">Перенести до перевірки</button></div></div>
+<div class="field"><label for="candidate">3. Хеш для перевірки</label><textarea id="candidate" placeholder="Вставте хеш із цифр і літер A–F"></textarea><p class="hint" id="candidateHint">Очікується 64 символи</p></div>
+<div class="field"><label for="reference">4. Початковий пароль</label><textarea id="reference" placeholder="Введіть пароль, з якого створено хеш"></textarea><p class="hint" id="referenceHint">Пароль не передається на сервер</p></div>
+</div>
+<div class="actions"><button id="verify">Перевірити збіг</button><button class="secondary" id="clearAll">Очистити всі поля</button></div>
+<div class="status" id="status" role="status" aria-live="polite">Готово до роботи.</div>
+<p class="hint">SHA-256 — це одностороннє хешування, а не шифрування. Обчислення виконуються у браузері.</p>
+</section></main>
+<footer>© Peteichuk. Усі права захищені.</footer>
+<script>
+const canvas=document.getElementById('hashfield'),ctx=canvas.getContext('2d');let w=0,h=0,frame=0;const symbols='0123456789ABCDEF';const reduced=matchMedia('(prefers-reduced-motion: reduce)');function resizeField(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0)}function paint(t){ctx.clearRect(0,0,w,h);ctx.fillStyle='#e8edf2';ctx.fillRect(0,0,w,h);ctx.font='13px monospace';for(let y=22;y<h;y+=26){for(let x=12;x<w;x+=20){let n=Math.floor(x/20),m=Math.floor(y/26),v=(n*17+m*31+Math.floor(t/1100))%16;ctx.fillStyle='rgba(18,59,112,'+(0.10+0.07*(1+Math.sin(n*.4+m*.6+t/1800))/2)+')';ctx.fillText(symbols[v],x,y)}}}function animate(t){paint(t);frame=requestAnimationFrame(animate)}function startField(){cancelAnimationFrame(frame);resizeField();if(reduced.matches)paint(0);else frame=requestAnimationFrame(animate)}new ResizeObserver(startField).observe(canvas);reduced.addEventListener('change',startField);startField();
+const $=id=>document.getElementById(id);
+const source=$('source'),result=$('result'),candidate=$('candidate'),reference=$('reference'),status=$('status');
+const hex=/^[0-9a-f]{64}$/i;
+const norm=s=>s.trim().toLowerCase();
+function report(s,kind=''){status.textContent=s;status.className='status'+(kind?' '+kind:'')}
+function hint(el,out){const s=norm(el.value);$(out).textContent=s?(hex.test(s)?'Формат правильний':'Некоректний формат: '+s.length+' із 64 символів'):'Очікується 64 символи'}
+source.addEventListener('input',()=>{result.value='';$('count').textContent=new TextEncoder().encode(source.value).length+' байтів UTF-8';report('Вихідне значення змінено. Створіть хеш повторно.')});
+candidate.addEventListener('input',()=>hint(candidate,'candidateHint'));
+
+$('generate').onclick=async()=>{if(!source.value){report('Введіть вихідне значення.','error');return}if(!window.isSecureContext||!crypto.subtle){report('Для SHA-256 потрібен HTTPS або localhost.','error');return}const value=source.value;try{const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value));if(source.value!==value)return;result.value=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');report('SHA-256 створено.','success')}catch(e){report('Не вдалося створити хеш.','error')}};
+$('copy').onclick=async()=>{if(!result.value){report('Спочатку створіть хеш.','error');return}try{await navigator.clipboard.writeText(result.value);report('Хеш скопійовано.','success')}catch(e){result.focus();result.select();report('Хеш виділено. Скопіюйте його вручну.')}};
+$('transfer').onclick=()=>{if(!result.value){report('Спочатку створіть хеш.','error');return}candidate.value=result.value;hint(candidate,'candidateHint');report('Хеш перенесено до поля перевірки.')};
+$('verify').onclick=async()=>{const a=norm(candidate.value),value=reference.value;if(!hex.test(a)){report('Вставте правильний SHA-256: 64 символи 0–9 та A–F.','error');return}if(!value){report('Введіть початковий пароль.','error');return}if(!window.isSecureContext||!crypto.subtle){report('Для перевірки потрібен HTTPS або localhost.','error');return}try{const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value));if(reference.value!==value||norm(candidate.value)!==a)return;const b=Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,'0')).join('');report(a===b?'Пароль відповідає SHA-256.':'Пароль не відповідає SHA-256.',a===b?'success':'error')}catch(e){report('Не вдалося перевірити пароль.','error')}};
+$('clearSource').onclick=()=>{source.value='';result.value='';$('count').textContent='0 байтів UTF-8';report('Вихідне значення очищено.');source.focus()};
+$('clearAll').onclick=()=>{[source,result,candidate,reference].forEach(el=>el.value='');$('count').textContent='0 байтів UTF-8';hint(candidate,'candidateHint');report('Усі поля очищено.');source.focus()};
+</script>
+</body>
+</html>

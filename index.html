@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peteichuk Resource Center</title>
+<link rel="icon" href="logotype/logotype.png">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" integrity="sha512-SfTiTlX6kk+qitfevl/7LibUOeJWlt9rbyDn92a1DqWOw9vWG2MFoays0sgObmWazO5BQPiFucnnEAjpAB+/Sw==" crossorigin="anonymous" referrerpolicy="no-referrer"/>
+</head>
+<body>
+<!-- Модальне вікно умов використання -->
+<div class="custom-overlay" id="customModalWrapper" data-modal>
+<div class="custom-modal" role="dialog" aria-modal="true" aria-labelledby="termsTitle" aria-describedby="termsDesc">
+<button class="custom-close-icon" type="button" data-modal-close aria-label="Закрити">&times;</button>
+<h2 id="termsTitle">Умови використання сайту</h2>
+<div id="termsDesc">
+<p>Будь ласка, ознайомтесь з умовами перед використанням сайту:</p>
+<ul>
+<li>Ваші дії можуть записуватись для аналізу роботи сайту.</li>
+<li>Контент захищено авторським правом — копіювати без дозволу заборонено.</li>
+<li>Адміністрація може блокувати користувачів, які порушують правила.</li>
+<li>Ваші дані використовуються відповідно до <a href="#privacy-policy" class="privacy-link" data-modal-open="privacyModal">політики конфіденційності</a>.</li>
+<li>Користуючись сайтом, ви погоджуєтесь з цими умовами.</li>
+</ul>
+</div>
+<div class="custom-buttons">
+<button class="custom-close-btn" type="button" onclick="customDenyAccess()">Відхилити</button>
+<button class="custom-agree-btn" type="button" onclick="customAcceptTerms()">Я погоджуюсь</button>
+</div>
+</div>
+</div>
+
+<!-- Модальне вікно політики конфіденційності -->
+<div class="privacy-modal-overlay" id="privacyModal" data-modal>
+<div class="privacy-modal-content" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle" aria-describedby="privacyModalDesc">
+<button class="privacy-modal-close-btn" type="button" data-modal-close aria-label="Закрити">&times;</button>
+<h2 id="privacyModalTitle">Політика конфіденційності</h2>
+<div id="privacyModalDesc">
+<p>Ми поважаємо вашу приватність і зобов’язуємось захищати ваші персональні дані. У цій політиці описано, як ми збираємо, використовуємо та зберігаємо вашу інформацію під час користування сайтом.</p>
+<p><strong>Збір інформації:</strong> Ми можемо збирати дані про використання сайту, такі як тип браузера, розмір екрана, сторінка відвідування та час відвідування, якщо це необхідно для роботи сервісу або аналітики відповідно до вашого вибору.</p>
+<p><strong>Використання даних:</strong> Інформація може використовуватися для забезпечення роботи сайту, аналізу його використання, персоналізації та покращення сервісу. Передача даних третім особам здійснюється лише у випадках, передбачених законом або необхідних для роботи підключених сервісів.</p>
+<p><strong>Файли cookie:</strong> Ми використовуємо необхідні cookie для роботи сайту, а аналітичні та маркетингові cookie — відповідно до вашого вибору. Детальніше дивіться у <a href="#cookies" class="privacy-link" data-modal-open="filesModal">налаштуваннях cookies</a>.</p>
+<p><strong>Локальне зберігання:</strong> Частина технічної інформації та налаштувань може зберігатися локально у браузері за допомогою localStorage. Такі локальні дані не є глобальною базою відвідувачів.</p>
+<p><strong>Безпека:</strong> Ми використовуємо належні технічні та організаційні заходи для захисту даних від несанкціонованого доступу.</p>
+<p><strong>Ваші права:</strong> Ви можете запросити доступ, виправлення або видалення своїх даних. Для цього звертайтесь через <a href="#contact" class="privacy-link">контактну форму</a>.</p>
+<p>Політика може періодично оновлюватися. Актуальна версія доступна на цій сторінці.</p>
+<p><a href="#terms" class="privacy-link" data-modal-open="customModalWrapper">Переглянути умови використання сайту</a></p>
+</div>
+</div>
+</div>
+
+<!-- LEFT AD -->
+<div class="floating-ad left-ad" id="leftAd" data-ad-position="left" data-ad-slot="left">
+<button class="close-ad" type="button" onclick="hideAd('leftAd')" aria-label="Закрити рекламу">×</button>
+<a id="leftAdLink" href="#" target="_blank" rel="noopener noreferrer" data-ad-action="click">
+<img id="leftAdImage" alt="Реклама" loading="lazy">
+</a>
+</div>
+
+<!-- RIGHT AD -->
+<div class="floating-ad right-ad" id="rightAd" data-ad-position="right" data-ad-slot="right">
+<button class="close-ad" type="button" onclick="hideAd('rightAd')" aria-label="Закрити рекламу">×</button>
+<a id="rightAdLink" href="#" target="_blank" rel="noopener noreferrer" data-ad-action="click">
+<img id="rightAdImage" alt="Реклама" loading="lazy">
+</a>
+</div>
+
+<!-- МОДАЛЬНЕ ВІКНО ФАЙЛІВ COOKIE -->
+<div id="filesModal" class="modal-overlay" data-modal>
+<div class="modal-box cookies-modal" role="dialog" aria-modal="true" aria-labelledby="cookiesTitle" aria-describedby="cookiesDesc">
+<button class="modal-close" type="button" data-modal-close aria-label="Закрити">&times;</button>
+<h2 id="cookiesTitle">Файли cookie</h2>
+<div id="cookiesDesc">
+<p>Ми використовуємо файли cookie для коректної роботи сайту, аналітики та збереження ваших налаштувань.</p>
+<p>Необхідні cookie використовуються для роботи основних функцій сайту. Аналітичні та маркетингові cookie можуть бути активовані окремо відповідно до вашого вибору.</p>
+<p>Ви можете змінити або відкликати свою згоду у будь-який момент у цьому вікні налаштувань.</p>
+</div>
+<div class="cookies-toggles">
+<div class="toggle-row">
+<div>
+<strong>Необхідні</strong>
+<small>Потрібні для базової роботи сайту</small>
+</div>
+<label class="switch">
+<input type="checkbox" id="cookie-necessary" checked disabled>
+<span class="slider"></span>
+</label>
+</div>
+<div class="toggle-row">
+<div>
+<strong>Аналітика</strong>
+<small>Статистика відвідувань та дій на сайті</small>
+</div>
+<label class="switch">
+<input type="checkbox" id="cookie-analytics">
+<span class="slider"></span>
+</label>
+</div>
+<div class="toggle-row">
+<div>
+<strong>Маркетинг</strong>
+<small>Реклама, ремаркетинг, пікселі</small>
+</div>
+<label class="switch">
+<input type="checkbox" id="cookie-marketing">
+<span class="slider"></span>
+</label>
+</div>
+</div>
+<div class="modal-actions">
+<button class="btn-secondary" type="button" onclick="declineCookies()">Відхилити все</button>
+<button class="btn-primary" type="button" onclick="saveCookies()">Зберегти вибір</button>
+</div>
+</div>
+</div>
+
+<!--Це кнопка скролу вгору    263b56-->
+<button id="scrollTopBtn" class="scroll-top-btn" title="Вниз" aria-label="Перейти вниз">
+<span class="scroll-btn-icon"><i class="fa fa-angle-down"></i></span>
+<span class="scroll-btn-info">
+<span class="scroll-btn-label"></span>
+</span>
+</button>
+
+<!--Це до верхньої адресної форми-->
+<header class="site-header" id="siteHeader">
+<div class="top-contact">
+<a class="marker" href="https://www.google.com/maps/search/?api=1&query=Minden%2C+Germany" target="_blank" rel="noopener" data-analytics="location_click"><i class="fa fa-map-marker"></i> Minden, Germany</a>
+<div class="right-contact">
+<div class="contact-item">
+<a class="phone" href="tel:+491622682966" data-analytics="phone_click"><i class="fa fa-phone"></i> +49 162 268 2966</a>
+<button class="copy-btn" type="button" data-copy="+49 162 268 2966" aria-label="Скопіювати номер" data-analytics="phone_copy"><i class="fa fa-copy"></i></button>
+</div>
+<div class="contact-item">
+<a href="mailto:peteichukvasyl03@gmail.com" data-analytics="email_click"><i class="fa fa-envelope"></i> peteichukvasyl03@gmail.com</a>
+<button class="copy-btn" type="button" data-copy="peteichukvasyl03@gmail.com" aria-label="Скопіювати email" data-analytics="email_copy"><i class="fa fa-copy"></i></button>
+</div>
+</div>
+</div>
+
+<!--Це навігаційна панелька-->
+<nav class="navbar" id="navbar">
+<a class="logotype" href="index.html" data-analytics="logo_click"><img src="logotype/peteichuk.png" alt="Peteichuk"></a>
+<ul class="menu" id="menu">
+<li><a href="#main" data-analytics="nav_main">Головна</a></li>
+<li><a href="#resourceHub" data-analytics="nav_resources">Ресурсний центр</a></li>
+<li><a href="#platform-history" data-analytics="nav_history">Про платформу</a></li>
+<li><a href="#contact" data-analytics="nav_contact">Зворотний зв’язок</a></li>
+</ul>
+<div class="navbar-right">
+<div class="navbar-account" id="navbarAccount" aria-hidden="true">
+<button class="navbar-account-toggle" id="navbarAccountToggle" type="button" aria-expanded="false" aria-controls="navbarAccountMenu">
+<span class="navbar-account-avatar-wrap">
+<img class="navbar-account-avatar" id="navbarAccountAvatar" src="" alt="Фото профілю">
+<span class="navbar-account-avatar-placeholder" id="navbarAccountAvatarPlaceholder"><i class="fa fa-user"></i></span>
+<span class="navbar-account-online"></span>
+</span>
+<span class="navbar-account-info">
+<strong id="navbarAccountName">Користувач</strong>
+<small>Ви увійшли</small>
+</span>
+<i class="fa fa-angle-down navbar-account-arrow"></i>
+</button>
+<div class="navbar-account-menu" id="navbarAccountMenu">
+<div class="navbar-account-menu-head">
+<img class="navbar-account-menu-avatar" id="navbarAccountMenuAvatar" src="" alt="Фото профілю">
+<div>
+<strong id="navbarAccountMenuName">Користувач</strong>
+<span id="navbarAccountMenuEmail">—</span>
+</div>
+</div>
+<div class="navbar-account-status"><span></span> Ви увійшли в акаунт</div>
+<a href="cabinet.html" class="navbar-account-link"><i class="fa fa-user"></i> Особистий кабінет</a>
+<button type="button" class="navbar-account-logout" id="navbarAccountLogout"><i class="fa fa-sign-out"></i> Вийти</button>
+</div>
+</div>
+<div class="burger" id="burger" aria-expanded="false" aria-controls="menu">
+<span></span>
+<span></span>
+<span></span>
+</div>
+</div>
+</nav>
+</header>
+
+<!-- Привітальна секція -->
+<div class="top_content_paralax_img">
+<div class="parallax-bg"></div>
+<div class="top_content_paralax" id="main" data-analytics-section="main">
+<div class="top_content">
+<div class="top_content_text">
+<h1>Твій цифровий простір для ідей, роботи й розвитку</h1>
+<p>Усе необхідне для натхнення, продуктивності й нових можливостей — в одному місці.</p>
+<div class="buttom_content">
+<a href="#resourceHub" class="buttom" data-analytics="hero_projects">Перейти до ресурсів</a>
+<a href="#contact" class="buttom_two" data-analytics="hero_contact">Зв’язатися з нами</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- PETEICHUK HUB: система пошуку ресурсів -->
+<section class="peteichuk-hub" id="resourceHub">
+    <div class="hub-container">
+        <!-- Заголовок -->
+        <div class="hub-heading">
+            <div class="hub-heading-icon">
+                <i class="fa fa-th-large"></i>
+            </div>
+
+            <div class="hub-heading">
+                <div class="hub-heading-text">
+                    <h2>Інструменти, що відкривають нові можливості</h2>
+                    <p>Досліджуй добірку корисних матеріалів, цифрових інструментів і практичних рішень. Обирай те, що відповідає твоїм цілям, розширюй знання та перетворюй ідеї на реальні результати.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Пошук ресурсів -->
+<div class="hub-search">
+<i class="fa fa-search"></i>
+<input type="search" id="hubSearchInput" placeholder="Знайти програму або інструмент..." autocomplete="off" aria-label="Пошук ресурсів"/>
+<span class="hub-search-shortcut"><kbd>Ctrl</kbd> + <kbd>K</kbd></span>
+</div>
+<!-- Фільтри ресурсів -->
+<div class="hub-categories" id="hubCategories">
+<button class="hub-category active" type="button" data-category="all">Усі ресурси</button>
+<button class="hub-category" type="button" data-category="favorites"><i class="fa fa-star"></i> Обране</button>
+<button class="hub-category" type="button" data-category="apps">Вебпрограми</button>
+<button class="hub-category" type="button" data-category="trackers">Трекери</button>
+<button class="hub-category" type="button" data-category="integrations">Інтеграції</button>
+<button class="hub-category" type="button" data-category="tools">Інструменти</button>
+</div>
+
+        <!-- Рядок 1: Програми -->
+        <div class="hub-resource-section" data-hub-section="apps">
+<div class="hub-section-header">
+    <div>
+        <h3><i class="fa fa-window-maximize"></i> Вебпрограми для щоденної продуктивності</h3>
+        <p>Плануй завдання, створюй матеріали, працюй над дизайном і впорядковуй свої ідеї за допомогою популярних онлайн-сервісів.</p>
+    </div>
+    <span class="hub-section-label">APPLICATIONS</span>
+</div>
+
+            <div class="hub-resource-grid">
+
+                <article class="hub-card" data-category="apps" data-search="notion workspace notes documents">
+                    <div class="hub-card-top">
+                        <div class="hub-card-logo notion-logo">N</div>
+                        <span class="hub-status free">Free</span>
+                    </div>
+
+                    <h4>Notion</h4>
+                    <p>Об'єднуй нотатки, документи, плани й бази даних в одному робочому просторі. Структуруй інформацію та керуй своїми проєктами без хаосу.</p>
+
+                    <div class="hub-card-footer">
+                        <span><i class="fa fa-globe"></i> Web App</span>
+                        <a href="https://www.notion.so/" target="_blank" rel="noopener noreferrer">
+                            Відкрити <i class="fa fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="hub-card" data-category="apps" data-search="trello project tasks boards">
+                    <div class="hub-card-top">
+                        <div class="hub-card-logo trello-logo"><i class="fa fa-trello"></i></div>
+                        <span class="hub-status free">Free</span>
+                    </div>
+
+                    <h4>Trello</h4>
+                    <p>Візуалізуй завдання на зручних дошках, відстежуй прогрес і координуй роботу. Кожен етап проєкту буде зрозумілим і контрольованим.</p>
+
+                    <div class="hub-card-footer">
+                        <span><i class="fa fa-globe"></i> Web App</span>
+                        <a href="https://trello.com/" target="_blank" rel="noopener noreferrer">
+                            Відкрити <i class="fa fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="hub-card" data-category="apps" data-search="canva design graphics presentation">
+                    <div class="hub-card-top">
+                        <div class="hub-card-logo canva-logo">C</div>
+                        <span class="hub-status free">Free</span>
+                    </div>
+
+                    <h4>Canva</h4>
+                    <p>Створюй яскраві презентації, графіку для соцмереж і візуальні матеріали. Втілюй творчі задумки за допомогою простих інструментів дизайну.</p>
+
+                    <div class="hub-card-footer">
+                        <span><i class="fa fa-globe"></i> Web App</span>
+                        <a href="https://www.canva.com/" target="_blank" rel="noopener noreferrer">
+                            Відкрити <i class="fa fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="hub-card" data-category="apps" data-search="figma interface design prototype">
+                    <div class="hub-card-top">
+                        <div class="hub-card-logo figma-logo"><i class="fa fa-pencil-square-o"></i></div>
+                        <span class="hub-status free">Free</span>
+                    </div>
+
+                    <h4>Figma</h4>
+                    <p>Проєктуй сучасні інтерфейси, створюй інтерактивні прототипи та працюй над дизайном цифрових продуктів разом із командою.</p>
+
+                    <div class="hub-card-footer">
+                        <span><i class="fa fa-globe"></i> Web App</span>
+                        <a href="https://www.figma.com/" target="_blank" rel="noopener noreferrer">
+                            Відкрити <i class="fa fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+
+        <!-- Рядок 2: Трекери та інтеграції -->
+        <div class="hub-resource-section" data-hub-section="trackers">
+
+            <div class="hub-section-header">
+                <div>
+                    <h3><i class="fa fa-plug"></i> Сервіси для контролю та командної роботи</h3>
+                    <p>Відстежуй результати, керуй завданнями, аналізуй дані й об'єднуй цифрові інструменти в єдину ефективну систему.</p>
+                </div>
+
+                <span class="hub-section-label">TRACKERS & CONNECT</span>
+            </div>
+
+            <div class="hub-resource-grid">
+
+                <article class="hub-card" data-category="trackers integrations" data-search="github repositories code development">
+                    <div class="hub-card-top">
+                        <div class="hub-card-logo github-logo"><i class="fa fa-github"></i></div>
+                        <span class="hub-status free">Free</span>
+                    </div>
+
+                    <h4>GitHub</h4>
+                    <p>Зберігай проєкти, керуй репозиторіями та відстежуй кожну зміну коду. GitHub допомагає розробникам працювати над ідеями, співпрацювати з командою та створювати цифрові продукти.</p>
+
+                    <div class="hub-card-footer">
+                        <span><i class="fa fa-plug"></i> Developer</span>
+                        <a href="https://github.com/" target="_blank" rel="noopener noreferrer">
+                            Відкрити <i class="fa fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="hub-card" data-category="trackers integrations" data-search="google analytics website statistics tracking">
+                    <div class="hub-card-top">
+                        <div class="hub-card-logo analytics-logo"><i class="fa fa-line-chart"></i></div>
+                        <span class="hub-status free">Free</span>
+                    </div>
+
+                    <h4>Google Analytics</h4>
+                    <p>Досліджуй поведінку відвідувачів, аналізуй трафік і відкривай важливі закономірності. Перетворюй статистику сайту на корисні висновки для розвитку свого проєкту.</p>
+
+                    <div class="hub-card-footer">
+                        <span><i class="fa fa-plug"></i> Tracker</span>
+                        <a href="https://analytics.google.com/" target="_blank" rel="noopener noreferrer">
+                            Відкрити <i class="fa fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="hub-card" data-category="trackers integrations" data-search="jira tasks issues projects">
+                    <div class="hub-card-top">
+                        <div class="hub-card-logo jira-logo"><i class="fa fa-tasks"></i></div>
+                        <span class="hub-status trial">Free Plan</span>
+                    </div>
+
+                    <h4>Jira</h4>
+                    <p>Організовуй командні завдання, контролюй етапи роботи та відстежуй помилки. Jira допомагає структурувати складні проєкти, бачити прогрес і впевнено рухатися до результату.</p>
+
+                    <div class="hub-card-footer">
+                        <span><i class="fa fa-plug"></i> Tracker</span>
+                        <a href="https://www.atlassian.com/software/jira" target="_blank" rel="noopener noreferrer">
+                            Відкрити <i class="fa fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="hub-card" data-category="trackers integrations" data-search="discord communication communities">
+                    <div class="hub-card-top">
+                        <div class="hub-card-logo discord-logo"><i class="fa fa-comments"></i></div>
+                        <span class="hub-status free">Free</span>
+                    </div>
+
+                    <h4>Discord</h4>
+                    <p>Створюй спільноти, спілкуйся з командою та об'єднуй учасників навколо спільних ідей. Discord відкриває простір для обговорень, голосового зв'язку й корисних інтеграцій.</p>
+
+                    <div class="hub-card-footer">
+                        <span><i class="fa fa-plug"></i> Connect</span>
+                        <a href="https://discord.com/" target="_blank" rel="noopener noreferrer">
+                            Відкрити <i class="fa fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+
+        <!-- Рядок 3: Інструменти -->
+        <div class="hub-resource-section" data-hub-section="tools">
+
+            <div class="hub-section-header">
+                <div>
+                    <h3><i class="fa fa-wrench"></i> Інструменти для швидких цифрових рішень</h3>
+                    <p>Редагуй зображення, працюй із документами, перевіряй код і виконуй повсякденні завдання онлайн — просто, швидко та без зайвого встановлення програм.</p>
+                </div>
+
+                <span class="hub-section-label">FREE TOOLS</span>
+            </div>
+
+            <div class="hub-resource-grid">
+
+                <article class="hub-card" data-category="tools" data-search="photopea image editor photoshop">
+                    <div class="hub-card-top">
+                        <div class="hub-card-logo photopea-logo"><i class="fa fa-picture-o"></i></div>
+                        <span class="hub-status free">Free</span>
+                    </div>
+
+                    <h4>Photopea</h4>
+                    <p>Редагуй фотографії, створюй графіку та працюй із шарами прямо у браузері. Photopea пропонує потужні можливості для візуальної творчості без необхідності встановлювати додаткове програмне забезпечення.</p>
+
+                    <div class="hub-card-footer">
+                        <span><i class="fa fa-globe"></i> Online Tool</span>
+                        <a href="https://www.photopea.com/" target="_blank" rel="noopener noreferrer">
+                            Відкрити <i class="fa fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="hub-card" data-category="tools" data-search="json formatter validator developer">
+                    <div class="hub-card-top">
+                        <div class="hub-card-logo json-logo">{ }</div>
+                        <span class="hub-status free">Free</span>
+                    </div>
+
+                    <h4>JSON Formatter</h4>
+                    <p>Перетворюй неструктурований JSON на зрозумілий формат, перевіряй синтаксис і швидко знаходь помилки. Зручний інструмент для розробників, які цінують точність та ефективність.</p>
+
+                    <div class="hub-card-footer">
+                        <span><i class="fa fa-code"></i> Developer Tool</span>
+                        <a href="https://jsonformatter.org/" target="_blank" rel="noopener noreferrer">
+                            Відкрити <i class="fa fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="hub-card" data-category="tools" data-search="ilovepdf pdf documents">
+                    <div class="hub-card-top">
+                        <div class="hub-card-logo pdf-logo"><i class="fa fa-file-pdf-o"></i></div>
+                        <span class="hub-status free">Free</span>
+                    </div>
+
+                    <h4>iLovePDF</h4>
+                    <p>Об'єднуй документи, стискай PDF, конвертуй файли та оптимізуй роботу з матеріалами. Усі необхідні інструменти для керування PDF-документами зібрані в одному онлайн-сервісі.</p>
+
+                    <div class="hub-card-footer">
+                        <span><i class="fa fa-globe"></i> Online Tool</span>
+                        <a href="https://www.ilovepdf.com/" target="_blank" rel="noopener noreferrer">
+                            Відкрити <i class="fa fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="hub-card" data-category="tools" data-search="w3schools html css javascript editor">
+                    <div class="hub-card-top">
+                        <div class="hub-card-logo w3-logo">W3</div>
+                        <span class="hub-status free">Free</span>
+                    </div>
+
+                    <h4>W3Schools</h4>
+                    <p>Вивчай HTML, CSS, JavaScript та інші технології веброзробки на практиці. Досліджуй приклади, експериментуй із кодом в онлайн-редакторі й поступово перетворюй знання на реальні навички.</p>
+
+                    <div class="hub-card-footer">
+                        <span><i class="fa fa-code"></i> Developer Tool</span>
+                        <a href="https://www.w3schools.com/" target="_blank" rel="noopener noreferrer">
+                            Відкрити <i class="fa fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+
+        <!-- Повідомлення якщо нічого не знайдено -->
+        <div class="hub-empty" id="hubEmpty" hidden>
+            <i class="fa fa-search"></i>
+            <h3>Нічого не знайдено</h3>
+            <p>Спробуйте змінити пошуковий запит або категорію.</p>
+        </div>
+
+        <!-- Нижня кнопка -->
+        <div class="hub-bottom">
+            <span><i class="fa fa-info-circle"></i> Ресурси надаються їхніми офіційними розробниками.</span>
+            <a href="#contact">Запропонувати ресурс <i class="fa fa-arrow-right"></i></a>
+        </div>
+    </div>
+</section>
+
+<section class="platform-history" id="platform-history">
+<div class="platform-history__container">
+<div class="platform-history__heading">
+<span class="platform-history__overline">ІСТОРІЯ ПЛАТФОРМИ</span>
+<h2 class="platform-history__title">Ідея, що стала платформою</h2>
+<p class="platform-history__intro">Історія створення Peteichuk Resource Center — від задуму до цифрового простору, який об'єднує корисні матеріали, інформацію та можливості для користувачів.</p>
+</div>
+<div class="platform-history__content">
+<div class="platform-history__story">
+<div class="platform-history__chapter">
+<span class="platform-history__number">01</span>
+<div class="platform-history__chapter-content">
+<h3>З чого все почалося</h3>
+<p>Peteichuk Resource Center виник як ідея створити зручний і зрозумілий онлайн-простір, у якому користувачі могли б знаходити необхідну інформацію та корисні ресурси в одному місці.</p>
+<p>Основою задуму стало прагнення зробити цифрову платформу не просто сайтом, а практичним інструментом для отримання знань, роботи з матеріалами та взаємодії з інформацією.</p>
+</div>
+</div>
+<div class="platform-history__chapter">
+<span class="platform-history__number">02</span>
+<div class="platform-history__chapter-content">
+<h3>Мета створення</h3>
+<p>Головна мета платформи — систематизувати корисну інформацію, забезпечити простий доступ до матеріалів і створити комфортне середовище для відвідувачів.</p>
+<p>Кожен елемент платформи розробляється з урахуванням зручності використання, логічної структури та практичної цінності контенту.</p>
+</div>
+</div>
+<div class="platform-history__chapter">
+<span class="platform-history__number">03</span>
+<div class="platform-history__chapter-content">
+<h3>Розвиток і вдосконалення</h3>
+<p>Платформа продовжує розвиватися. Її структура, функціональність і наповнення поступово вдосконалюються, щоб відповідати потребам користувачів.</p>
+<p>Робота над проєктом передбачає не лише створення нових можливостей, а й покращення вже наявних рішень.</p>
+</div>
+</div>
+</div>
+<aside class="platform-history__sidebar">
+<div class="platform-history__author img">
+<span class="platform-history__author-label">ЗАСНОВНИК ПЛАТФОРМИ</span>
+<div class="platform-history__author-line"></div>
+<h3 class="platform-history__author-name">Петейчук Василь Васильович</h3>
+<p class="platform-history__author-description">Автор і засновник Peteichuk Resource Center. Ініціатор створення та розвитку цифрової платформи.</p>
+</div>
+<div class="platform-history__info">
+<div class="platform-history__info-item">
+<span class="platform-history__info-label">Проєкт</span>
+<span class="platform-history__info-value">Peteichuk Resource Center</span>
+</div>
+<div class="platform-history__info-item">
+<span class="platform-history__info-label">Напрям</span>
+<span class="platform-history__info-value">Інформаційна ресурсна платформа</span>
+</div>
+<div class="platform-history__info-item">
+<span class="platform-history__info-label">Статус</span>
+<span class="platform-history__info-value platform-history__status">Активний розвиток</span>
+</div>
+</div>
+</aside>
+</div>
+</div>
+</section>
+
+
+<!-- Це форма зв'язку -->
+<div class="form-out" id="contact" data-analytics-section="contact">
+<div class="form-parallax-bg parallax-bg"></div>
+<div class="feedback-form-container">
+<h1>Залишайся на зв’язку</h1>
+<div class="auth-status" id="authStatus" aria-live="polite"></div>
+<form id="feedbackForm" action="#" method="POST" data-analytics-form="contact">
+<label for="fullName">Твоє ім’я</label>
+<input type="text" id="fullName" name="fullName" placeholder="Як до тебе звертатися?" required autocomplete="name" maxlength="100">
+<label for="email">Електронна адреса</label>
+<input type="email" id="email" name="email" placeholder="Вкажи email для відповіді" required autocomplete="email" inputmode="email" maxlength="254">
+<label for="message">Твоє повідомлення</label>
+<textarea id="message" name="message" rows="6" placeholder="Напиши запитання, пропозицію чи відгук..." required maxlength="5000"></textarea>
+<button type="submit" id="feedbackSubmit" data-analytics="contact_submit">Надіслати повідомлення</button>
+</form>
+<a href="auth.html" class="back-link" data-analytics="auth_open">Увійти або створити акаунт</a>
+</div>
+</div>
+
+<!-- Нижній колонтитул -->
+<footer class="footer-5-column">
+<div class="footer-container">
+<div class="footer-navbar">
+<div class="footer-navbar-col">
+<p>Навігація</p>
+<ul>
+<li><a href="#main" data-analytics="footer_main">Головна</a></li>
+<li><a href="#resourceHub" data-analytics="footer_resources">Ресурсний центр</a></li>
+<li><a href="#platform-history" data-analytics="footer_history">Про платформу</a></li>
+<li><a href="#contact" data-analytics="footer_contact">Зворотний зв’язок</a></li>
+</ul>
+</div>
+<div class="footer-navbar-col">
+<p>Інформація</p>
+<ul>
+<li><a href="#privacy-policy" data-modal-open="privacyModal" data-analytics="footer_privacy">Політика конфіденційності</a></li>
+</ul>
+</div>
+<div class="footer-navbar-col">
+<p>Соцмережі</p>
+<ul>
+<li><a href="https://www.instagram.com/peteichukvasyl/" target="_blank" rel="noopener noreferrer" data-analytics="footer_instagram">Instagram</a></li>
+<li><a href="https://t.me/peteichukvasyl" target="_blank" rel="noopener noreferrer" data-analytics="footer_telegram">Telegram</a></li>
+<li><a href="https://www.facebook.com/peteichukvasyl/?rdid=yOeKrdwyvnGp33O1" target="_blank" rel="noopener noreferrer" data-analytics="footer_facebook">Facebook</a></li>
+</ul>
+</div>
+<div class="footer-navbar-col">
+<p>Особистий простір</p>
+<ul>
+<li><a class="login-btn" href="auth.html" data-analytics="footer_auth">Вхід / Реєстрація</a></li>
+<li><a href="cabinet.html" data-analytics="footer_cabinet">Особистий кабінет</a></li>
+<li><a href="admin.html" data-analytics="footer_admin">Панель управління</a></li>
+</ul>
+</div>
+<div class="footer-navbar-col">
+<p>Корисні інструменти</p>
+<ul>
+<li><a href="sha256.html" data-analytics="footer_sha256">Генератор SHA-256</a></li>
+</ul>
+</div>
+</div>
+<!-- Розділ партнерів -->
+<section class="partners" data-analytics-section="partners">
+<div class="partners-slider">
+<div class="slide-track" id="track">
+<div class="partner"><img src="partners/github.png" alt="GitHub" loading="lazy"></div>
+<div class="partner"><img src="partners/peteichuk.png" alt="Peteichuk" loading="lazy"></div>
+<div class="partner"><img src="partners/elektro-tissen.png" alt="Elektro Tissen" loading="lazy"></div>
+<div class="partner"><img src="partners/fach-werk-minden.png" alt="Fach Werk Minden" loading="lazy"></div>
+<div class="partner"><img src="partners/nodejs.png" alt="Nodejs" loading="lazy"></div>
+<div class="partner"><img src="partners/hostingiq.png" alt="HostingIQ" loading="lazy"></div>
+</div>
+</div>
+</section>
+<hr class="footer-divider">
+<div class="footer-bottom">
+<p>© <span id="footerYear">2025</span> Peteichuk. Усі права захищені.</p>
+</div>
+</div>
+</footer>
+
+<!-- PETEICHUK QUICK SPACE: кнопка лівої панелі та висувний робочий простір -->
+<button class="qs-launcher" id="qsLauncher" type="button" aria-label="Відкрити Quick Space" aria-expanded="false" aria-controls="qsDrawer"><i class="fa fa-th-large"></i><span>Quick Space</span></button>
+<div class="qs-backdrop" id="qsBackdrop" aria-hidden="true"></div>
+<aside class="qs-drawer" id="qsDrawer" aria-hidden="true" aria-label="Quick Space">
+<div class="qs-drawer-head"><div class="qs-brand"><span class="qs-brand-icon"><i class="fa fa-th-large"></i></span><div><strong>PETEICHUK <span>SPACE</span></strong><small>Твій персональний простір</small></div></div><button class="qs-close" id="qsClose" type="button" aria-label="Закрити панель"><i class="fa fa-times"></i></button></div>
+<div class="qs-drawer-body"><nav class="qs-nav" aria-label="Інструменти Quick Space"><button class="qs-nav-item active" type="button" data-qs-view="overview"><i class="fa fa-th-large"></i><span>Огляд</span></button><button class="qs-nav-item" type="button" data-qs-view="weather"><i class="fa fa-cloud"></i><span>Погода</span></button><button class="qs-nav-item" type="button" data-qs-view="clock"><i class="fa fa-clock-o"></i><span>Місцевий час</span></button><button class="qs-nav-item" type="button" data-qs-view="notes"><i class="fa fa-sticky-note-o"></i><span>Швидкі нотатки</span></button><button class="qs-nav-item" type="button" data-qs-view="focus"><i class="fa fa-hourglass-half"></i><span>Focus Timer</span></button><button class="qs-nav-item" type="button" data-qs-view="calculator"><i class="fa fa-calculator"></i><span>Калькулятор</span></button><button class="qs-nav-item" type="button" data-qs-view="currency"><i class="fa fa-exchange"></i><span>Конвертер валют</span></button><button class="qs-nav-item" type="button" data-qs-view="music"><i class="fa fa-music"></i><span>Music Player</span></button></nav>
+<div class="qs-content">
+<section class="qs-view active" data-qs-panel="overview"><div class="qs-view-heading"><span class="qs-eyebrow">YOUR SPACE</span><h2>Швидкий доступ</h2><p>Корисні інструменти — завжди поруч.</p></div><div class="qs-overview-grid"><button class="qs-overview-card qs-weather-summary" type="button" data-qs-go="weather"><span class="qs-card-icon weather-icon"><i class="fa fa-cloud"></i></span><span class="qs-card-title">Погода</span><strong id="qsOverviewTemp">--°</strong><small id="qsOverviewPlace">Натисни, щоб визначити місто</small></button><button class="qs-overview-card qs-clock-summary" type="button" data-qs-go="clock"><span class="qs-card-icon clock-icon"><i class="fa fa-clock-o"></i></span><span class="qs-card-title">Місцевий час</span><strong id="qsOverviewClock">--:--</strong><small id="qsOverviewDate">Час пристрою</small></button><button class="qs-overview-card" type="button" data-qs-go="notes"><span class="qs-card-icon notes-icon"><i class="fa fa-sticky-note-o"></i></span><span class="qs-card-title">Нотатки</span><strong class="qs-overview-action">Записати ідею</strong><small>Зберігаються у браузері</small></button><button class="qs-overview-card" type="button" data-qs-go="focus"><span class="qs-card-icon focus-icon"><i class="fa fa-hourglass-half"></i></span><span class="qs-card-title">Focus Timer</span><strong class="qs-overview-action">25:00</strong><small>Pomodoro для концентрації</small></button></div><div class="qs-tip"><i class="fa fa-lightbulb-o"></i><p>Порада: відкрий Quick Space з лівого краю сайту, щоб швидко користуватися інструментами.</p></div></section>
+<section class="qs-view" data-qs-panel="weather"><div class="qs-view-heading"><span class="qs-eyebrow">LOCAL WEATHER</span><h2>Погода поруч</h2><p>Поточні погодні умови за твоїм місцезнаходженням.</p></div><div class="qs-weather-card"><div class="qs-weather-location"><i class="fa fa-map-marker"></i><span id="qsWeatherPlace">Місто не визначено</span></div><div class="qs-weather-main"><div><strong id="qsWeatherTemp">--°C</strong><span id="qsWeatherDescription">Натисни «Визначити місце»</span></div><i class="fa fa-cloud qs-weather-big-icon" id="qsWeatherIcon"></i></div><div class="qs-weather-details"><div><i class="fa fa-thermometer-half"></i><span>Відчувається</span><strong id="qsWeatherFeels">--°</strong></div><div><i class="fa fa-tint"></i><span>Вологість</span><strong id="qsWeatherHumidity">--%</strong></div><div><i class="fa fa-flag"></i><span>Вітер</span><strong id="qsWeatherWind">-- км/год</strong></div></div><div class="qs-weather-actions"><button class="qs-primary-btn" id="qsGeoBtn" type="button"><i class="fa fa-location-arrow"></i> Визначити місце</button><button class="qs-icon-btn" id="qsWeatherRefresh" type="button" aria-label="Оновити погоду"><i class="fa fa-refresh"></i></button></div><div class="qs-city-form"><label for="qsCityInput">Або введи місто вручну</label><div><input id="qsCityInput" type="search" placeholder="Наприклад, München" autocomplete="off"><button id="qsCitySearch" type="button" aria-label="Знайти місто"><i class="fa fa-search"></i></button></div></div><p class="qs-status" id="qsWeatherStatus" aria-live="polite">Геолокація запускається лише після твоєї дії.</p></div></section>
+<section class="qs-view" data-qs-panel="clock"><div class="qs-view-heading"><span class="qs-eyebrow">LOCAL TIME</span><h2>Місцевий час</h2><p>Час та дата на твоєму пристрої.</p></div><div class="qs-clock-card"><span class="qs-clock-location"><i class="fa fa-globe"></i><span id="qsClockZone">Часовий пояс пристрою</span></span><strong id="qsClockTime">00:00:00</strong><span id="qsClockDate">—</span><div class="qs-clock-footer"><span><i class="fa fa-calendar"></i> Твоя локальна дата</span><span id="qsClockDay">—</span></div></div><div class="qs-tip"><i class="fa fa-info-circle"></i><p>Час береться з налаштувань твого пристрою та не потребує доступу до геолокації.</p></div></section>
+<section class="qs-view" data-qs-panel="notes"><div class="qs-view-heading"><span class="qs-eyebrow">QUICK NOTES</span><h2>Швидкі нотатки</h2><p>Збережи думку, задачу чи посилання.</p></div><div class="qs-notes-card"><div class="qs-notes-toolbar"><span><i class="fa fa-pencil"></i> Моя нотатка</span><span class="qs-saved-label" id="qsNotesSaved"><i class="fa fa-check-circle"></i> Збережено</span></div><input class="qs-note-title" id="qsNoteTitle" type="text" maxlength="120" placeholder="Заголовок нотатки"><textarea id="qsNoteText" rows="9" maxlength="10000" placeholder="Напиши тут щось важливе..."></textarea><div class="qs-notes-footer"><span id="qsNoteCount">0 символів</span><button class="qs-secondary-btn" id="qsNoteClear" type="button"><i class="fa fa-trash-o"></i> Очистити</button></div><p class="qs-notes-privacy"><i class="fa fa-lock"></i> Нотатки зберігаються локально в цьому браузері.</p></div></section>
+<section class="qs-view" data-qs-panel="focus"><div class="qs-view-heading"><span class="qs-eyebrow">FOCUS SESSION</span><h2>Focus Timer</h2><p>Працюй зосереджено та роби перерви.</p></div><div class="qs-focus-card"><div class="qs-focus-mode"><button class="active" type="button" data-qs-duration="25">Фокус 25 хв</button><button type="button" data-qs-duration="5">Перерва 5 хв</button><button type="button" data-qs-duration="15">Довга 15 хв</button></div><div class="qs-timer-ring"><div><strong id="qsTimerDisplay">25:00</strong><span id="qsTimerLabel">Час фокусування</span></div></div><div class="qs-timer-controls"><button class="qs-primary-btn" id="qsTimerStart" type="button"><i class="fa fa-play"></i> Почати</button><button class="qs-secondary-btn" id="qsTimerReset" type="button"><i class="fa fa-refresh"></i> Скинути</button></div><p class="qs-timer-message" id="qsTimerMessage" aria-live="polite">Готовий до продуктивної роботи?</p></div></section>
+<!-- Розумний калькулятор -->
+<section class="qs-view" data-qs-panel="calculator">
+<div class="qs-view-heading"><span class="qs-eyebrow">SMART TOOLS</span><h2>Калькулятор</h2><p>Математика, відсотки та швидкі обчислення.</p></div>
+<div class="qs-calc-card">
+<div class="qs-calc-top"><span><i class="fa fa-calculator"></i> Smart Calculator</span><span class="qs-calc-label">STANDARD</span></div>
+<div class="qs-calc-display"><div id="qsCalcExpression"></div><div id="qsCalcResult">0</div></div>
+<div class="qs-calc-grid" id="qsCalcGrid">
+<button class="qs-calc-key qs-calc-action" data-calc="clear">AC</button><button class="qs-calc-key qs-calc-action" data-calc="backspace">⌫</button><button class="qs-calc-key qs-calc-operator" data-calc="%">%</button><button class="qs-calc-key qs-calc-operator" data-calc="/">÷</button>
+<button class="qs-calc-key" data-calc="7">7</button><button class="qs-calc-key" data-calc="8">8</button><button class="qs-calc-key" data-calc="9">9</button><button class="qs-calc-key qs-calc-operator" data-calc="*">×</button>
+<button class="qs-calc-key" data-calc="4">4</button><button class="qs-calc-key" data-calc="5">5</button><button class="qs-calc-key" data-calc="6">6</button><button class="qs-calc-key qs-calc-operator" data-calc="-">−</button>
+<button class="qs-calc-key" data-calc="1">1</button><button class="qs-calc-key" data-calc="2">2</button><button class="qs-calc-key" data-calc="3">3</button><button class="qs-calc-key qs-calc-operator" data-calc="+">+</button>
+<button class="qs-calc-key qs-calc-action" data-calc="(">(</button><button class="qs-calc-key" data-calc="0">0</button><button class="qs-calc-key" data-calc=".">.</button><button class="qs-calc-key qs-calc-equals" data-calc="=">=</button>
+<button class="qs-calc-key qs-calc-action" data-calc="sign">±</button><button class="qs-calc-key qs-calc-action" data-calc="sqrt">√</button><button class="qs-calc-key qs-calc-action" data-calc="square">x²</button><button class="qs-calc-key qs-calc-action" data-calc="copy">Copy</button>
+</div>
+</div>
+</section>
+<!-- Онлайн-конвертер валют -->
+<section class="qs-view" data-qs-panel="currency">
+<div class="qs-view-heading"><span class="qs-eyebrow">LIVE EXCHANGE</span><h2>Курс валют онлайн</h2><p>Обирай валюту та отримуй автоматичний перерахунок.</p></div>
+<div class="qs-currency-card">
+<div class="qs-currency-heading"><div><span class="qs-eyebrow">CURRENCY EXCHANGE</span><h3><i class="fa fa-exchange"></i> Конвертер валют</h3></div><span class="qs-currency-live"><span></span> ONLINE</span></div>
+<div class="qs-currency-field"><label for="qsCurrencyAmount">Сума</label><input id="qsCurrencyAmount" type="number" value="100" min="0" step="any"></div>
+<div class="qs-currency-row">
+<div class="qs-currency-field"><label for="qsCurrencyFrom">З валюти</label><select id="qsCurrencyFrom"></select></div>
+<button class="qs-currency-swap" id="qsCurrencySwap" type="button" aria-label="Поміняти валюти місцями"><i class="fa fa-exchange"></i></button>
+<div class="qs-currency-field"><label for="qsCurrencyTo">У валюту</label><select id="qsCurrencyTo"></select></div>
+</div>
+<div class="qs-currency-result"><span>Результат конвертації</span><strong id="qsCurrencyResult">—</strong><small id="qsCurrencyRate">Завантаження курсу...</small></div>
+<div class="qs-currency-footer"><span id="qsCurrencyUpdated"><i class="fa fa-clock-o"></i> Очікування курсу</span><button class="qs-icon-btn" id="qsCurrencyRefresh" type="button" aria-label="Оновити курс"><i class="fa fa-refresh"></i></button></div>
+<p class="qs-currency-note" id="qsCurrencyStatus"><i class="fa fa-info-circle"></i> Курси оновлюються з онлайн-сервісу.</p>
+</div>
+</section>
+<!-- Музичний програвач PETEICHUK SPACE -->
+<section class="qs-view" data-qs-panel="music">
+<div class="qs-view-heading"><span class="qs-eyebrow">ONLINE MUSIC</span><h2>Music Player</h2><p>Слухай онлайн-радіо або улюблені музичні відео.</p></div>
+<div class="qs-music-card">
+<div class="qs-music-top"><div class="qs-music-brand"><span class="qs-music-icon"><i class="fa fa-headphones"></i></span><div><strong>PETEICHUK <span>RADIO</span></strong><small>ONLINE MUSIC EXPERIENCE</small></div></div><span class="qs-music-status" id="qsMusicStatus"><i></i> READY</span></div>
+<div class="qs-music-tabs"><button class="qs-music-tab active" type="button" data-music-mode="radio"><i class="fa fa-radio"></i> Online Radio</button><button class="qs-music-tab" type="button" data-music-mode="music"><i class="fa fa-youtube-play"></i> YouTube Music</button></div>
+<div class="qs-music-mode active" data-music-panel="radio">
+<div class="qs-music-visual"><div class="qs-music-disc"><i class="fa fa-music"></i></div><span class="qs-music-equalizer"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><strong id="qsRadioTitle">Radio Paradise</strong><small id="qsRadioSubtitle">Eclectic · Worldwide</small></div>
+<div class="qs-music-field"><label for="qsRadioStation">Обери радіостанцію</label><select id="qsRadioStation"><option value="https://stream.radioparadise.com/aac-320">Radio Paradise — Main Mix</option><option value="https://ice1.somafm.com/groovesalad-256-mp3">SomaFM — Groove Salad</option><option value="https://ice1.somafm.com/defcon-256-mp3">SomaFM — DEF CON Radio</option><option value="https://ice1.somafm.com/dronezone-256-mp3">SomaFM — Drone Zone</option><option value="https://ice1.somafm.com/secretagent-256-mp3">SomaFM — Secret Agent</option></select></div>
+<audio id="qsRadioAudio" preload="none" crossorigin="anonymous"></audio>
+<div class="qs-music-controls"><button class="qs-music-play" id="qsRadioPlay" type="button"><i class="fa fa-play"></i><span>Слухати</span></button><button class="qs-music-stop" id="qsRadioStop" type="button" aria-label="Зупинити"><i class="fa fa-stop"></i></button></div>
+<div class="qs-music-volume"><i class="fa fa-volume-down"></i><input id="qsRadioVolume" type="range" min="0" max="1" step="0.01" value="0.7" aria-label="Гучність"><i class="fa fa-volume-up"></i><span id="qsRadioVolumeValue">70%</span></div>
+<p class="qs-music-message" id="qsRadioMessage" aria-live="polite">Обери станцію та натисни «Слухати».</p>
+</div>
+<div class="qs-music-mode" data-music-panel="music">
+<div class="qs-music-visual qs-music-youtube-visual"><div class="qs-music-disc"><i class="fa fa-youtube-play"></i></div><strong>YouTube Music</strong><small>Play music directly online</small></div>
+<div class="qs-music-field"><label for="qsMusicSearch">Пошук пісні на YouTube</label><div class="qs-music-search"><input id="qsMusicSearch" type="search" placeholder="Назва пісні або виконавець"><button id="qsMusicSearchBtn" type="button" aria-label="Шукати на YouTube"><i class="fa fa-search"></i></button></div></div>
+<div class="qs-music-field"><label for="qsMusicUrl">Встав посилання на YouTube</label><div class="qs-music-search"><input id="qsMusicUrl" type="url" placeholder="https://www.youtube.com/watch?v=..."><button id="qsMusicLoad" type="button" aria-label="Відтворити"><i class="fa fa-play"></i></button></div></div>
+<div class="qs-music-video" id="qsMusicVideoWrap"><div class="qs-music-video-placeholder"><i class="fa fa-youtube-play"></i><span>Тут відтворюватиметься музика</span></div></div>
+<p class="qs-music-message" id="qsMusicMessage" aria-live="polite">Знайди пісню на YouTube та встав її посилання вище.</p>
+</div>
+<div class="qs-music-footer"><i class="fa fa-globe"></i><span>Музика транслюється через інтернет. Файли не зберігаються на сайті.</span></div>
+</div>
+</section>
+</div>
+</div>
+<div class="qs-drawer-foot"><span><i class="fa fa-shield"></i> Персональні дані залишаються у твоєму браузері</span><span class="qs-version">PETEICHUK HUB</span></div>
+</aside>
+<script src="js/script.js"></script>
+<script src="js/contact.js"></script>
+</body>
+</html>
